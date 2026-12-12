@@ -1,0 +1,430 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Solved Erdős Problems Bundle II: Ramsey Theory, Practical Numbers, and Additive Combinatorics
+    (9 Theorems)'
+  description: 'Sorry-free Lean 4 (v4.35.0-rc2) / Mathlib formalization consolidating 9 solved Erdős problem
+    statements from google-deepmind/formal-conjectures in a single umbrella Challenge module (`Challenge.lean`)
+    with per-problem proof modules re-exported by `Solution.lean`. All 9 compared theorems are proved
+    unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`),
+    matching their upstream FormalConjectures statements verbatim. Per-theorem mathematical summaries:
+    [Erdos Problem 18: Vose''s Upper Bound for Practical Numbers (`Erdos18.erdos_18_vose`)] Lean 4 formalization
+    of Vose''s theorem (erdos_18_vose) bounding the number of divisors needed to represent all m <= n
+    for infinitely many practical numbers. [Erdos Problem 318 (Part II): Signed Reciprocal Zero-Sums on
+    Squares Excluding 1 (`Erdos318.erdos_318.parts.ii`)] Lean 4 formalization of Erdos Problem 318 Part
+    II. The set of natural-number squares with 1 removed has density zero and satisfies property P₁. Every
+    nonconstant assignment of signs ±1 to the squares greater than 1 admits a finite, nonempty subset
+    whose signed reciprocals sum to zero. [Erdos Problem 559: Linear Size Ramsey Number for Bounded-Degree
+    Trees (`Erdos559.erdos_559.variants.trees`)] Lean 4 formalization proving sizeRamsey G G <= C * |V|
+    for bounded-degree trees G. [Erdos Problem 445: Heilbronn Variant on Modular Residues of Primes (`Erdos445.erdos_445.variants.heilbronn`)]
+    Lean 4 formalization of erdos_445.variants.heilbronn on prime intervals and modular residues. [Erdos
+    Problem 579: EHSS Octahedron-Free Linear Independent Set (delta > 1/8) (`Erdos579.erdos_579.variants.ehss_large_delta`)]
+    Lean 4 formalization of the Erdos-Hajnal-Sos-Szemeredi (1983) Ramsey-Turan theorem: every octahedron-free
+    (K_{2,2,2}-free) graph on n vertices with at least delta*n^2 edges (delta > 1/8) has an independent
+    set of size at least c*n. [Erdos Problem 595: Finite Multicolor Edge Ramsey Theorem for K4-Free Graphs
+    (`Erdos595.erdos_595.variants.folkman_finite`)] Lean 4 formalization of the result that for every
+    positive integer n, some finite K4-free graph is not the union of n triangle-free graphs. Folkman
+    proved the two-color edge case in 1970, and Nešetřil and Rödl extended it to arbitrarily many edge
+    colors. [Erdos Problem 615: Sudakov Ramsey-Type Independent Set Bound (`Erdos615.erdos_615.variants.sudakov`)]
+    Lean 4 formalization of Sudakov''s result for Erdos Problem 615. Every K4-free graph on n vertices
+    with independence number at most n exp(-f(n)) has o(n^2) edges as n tends to infinity whenever f(n)/sqrt(log
+    n) tends to infinity. [Erdos Problem 619: Lower Bound for Diameter-3 Augmentation of Triangle-Free
+    Graphs (`Erdos619.erdos_619.variants.h_three_lower`)] Lean 4 formalization showing that there is a
+    real constant c > 0 such that for every positive integer n, some connected triangle-free graph G on
+    n vertices satisfies minNewEdges 3 G ≥ n − c. [Erdos Problem 620: Triangle-Free Induced Subgraph Exponent
+    1/2 Variant (`Erdos620.erdos_620.variants.exponent_half`)] Lean 4 formalization of erdos_620.variants.exponent_half
+    on largest triangle-free induced subgraphs of K4-free graphs.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - '05C35'
+  - '05C55'
+  - '05D10'
+  - '11B75'
+  - '11N99'
+sources:
+- title: Egyptian Fractions
+  authors:
+  - Michael D. Vose
+  type: paper
+  id: https://doi.org/10.1112/blms/17.1.21
+  location: Bulletin of the London Mathematical Society 17(1) (1985), 21–24
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos18.erdos_18_vose proves Vose's bound of O(sqrt(log n)) on the number of distinct divisors
+    needed to represent each positive integer up to n, for infinitely many practical n.
+- title: Erdős Problem 18
+  id: https://www.erdosproblems.com/18
+  type: web discussion
+  location: erdosproblems.com/18
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos18.erdos_18_vose. Poses the broader conjectures about practical numbers and discusses
+    Vose's upper bound.
+- title: Sufficiently abundant numbers are pseudoperfect
+  authors:
+  - Daniel Larsen
+  type: preprint
+  id: https://github.com/Larsen-Daniel/Erdos-318/blob/39139e2b16b65b478da842365196fa3cc68539dd/318.pdf
+  location: Theorem 6
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos318.erdos_318.parts.ii independently proves the signed form of Theorem 6. Partitioning squares
+    greater than 1 by sign turns a signed zero-sum into equal reciprocal sums from the two parts.
+- title: 'Erdos Problem 318 (Part II): Signed Reciprocal Zero-Sums on Squares Excluding 1'
+  id: https://www.erdosproblems.com/318
+  type: web discussion
+  location: erdosproblems.com/318
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos318.erdos_318.parts.ii. Records the original question about property P₁ for squares
+    greater than 1 and its context.
+- title: Expanding graphs contain all small trees
+  authors:
+  - Joel Friedman
+  - Nicholas Pippenger
+  type: paper
+  id: https://doi.org/10.1007/BF02579202
+  location: Combinatorica 7 (1987), 71–76
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos559.erdos_559.variants.trees proves the paper's linear two-color size-Ramsey bound for trees
+    of bounded maximum degree.
+- title: 'Erdos Problem 559: Linear Size Ramsey Number for Bounded-Degree Trees'
+  id: https://www.erdosproblems.com/559
+  type: web discussion
+  location: erdosproblems.com/559
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos559.erdos_559.variants.trees. Provides the original size-Ramsey problem for bounded-degree
+    graphs and context for its tree case.
+- title: Incomplete Kloosterman sums and multiplicative inverses in short intervals
+  authors:
+  - Tim Browning
+  - Alan Haynes
+  type: paper
+  id: https://doi.org/10.1142/S1793042112501448
+  location: Theorem 1 (J = 1), International Journal of Number Theory 9 (2013), 481–486
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos445.erdos_445.variants.heilbronn. The equal-interval case, applied to a subinterval
+    within one residue period, gives inverse pairs in every interval (n, n + p^c) for fixed c > 3/4 and
+    sufficiently large primes p. This implies the existential threshold in the Lean statement.
+- title: Old and new problems and results in combinatorial number theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=85
+  location: Monographies de L'Enseignement Mathématique 28 (1980), p. 89
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos445.erdos_445.variants.heilbronn. Records the interval problem and attributes
+    the case with c sufficiently close to 1 to Heilbronn's unpublished proof.
+- title: Arithmetic applications of Kloosterman sums
+  authors:
+  - D. R. Heath-Brown
+  type: paper
+  location: An elementary problem, Nieuw Archief voor Wiskunde (5) 1 (2000), p. 382
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos445.erdos_445.variants.heilbronn. Gives a related Kloosterman-sum estimate for
+    the congruence in intervals starting at 1.
+- title: Erdős Problem 445
+  id: https://www.erdosproblems.com/445
+  type: web discussion
+  location: erdosproblems.com/445
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos445.erdos_445.variants.heilbronn. States the original question for c > 1/2 and
+    provides context for Heilbronn's partial result.
+- title: More results on Ramsey—Turán type problems
+  authors:
+  - Paul Erdős
+  - András Hajnal
+  - Vera T. Sós
+  - Endre Szemerédi
+  id: https://doi.org/10.1007/BF02579342
+  type: paper
+  location: Combinatorica 3(1), 69–81 (1983), Theorem 1 and the octahedron bound on p. 72
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos579.erdos_579.variants.ehss_large_delta. The Lean theorem specializes Theorem
+    1 to the octahedron K_{2,2,2}, giving a linear independent set in sufficiently large octahedron-free
+    graphs with at least delta*n^2 edges for each delta > 1/8.
+- title: Erdős Problem 579
+  id: https://www.erdosproblems.com/579
+  type: web discussion
+  location: Problem 579
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos579.erdos_579.variants.ehss_large_delta. States the open problem for arbitrary
+    positive delta and records the partial result for delta > 1/8.
+- title: The Ramsey property for graphs with forbidden complete subgraphs
+  authors:
+  - Jaroslav Nešetřil
+  - Vojtěch Rödl
+  type: paper
+  id: https://doi.org/10.1016/0095-8956(76)90015-0
+  location: Theorem 1, Journal of Combinatorial Theory, Series B 20 (1976), 243–249
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos595.erdos_595.variants.folkman_finite. The triangle case of the finite edge Ramsey
+    theorem gives a K4-free graph for every positive number of colors. A cover by triangle-free graphs
+    would give an edge coloring without a monochromatic triangle.
+- title: Graphs with monochromatic complete subgraphs in every edge coloring
+  authors:
+  - Jon Folkman
+  type: paper
+  id: https://doi.org/10.1137/0118004
+  location: SIAM Journal on Applied Mathematics 18 (1970), 19–24
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Folkman's two-color edge theorem for triangles gives the n = 2 instance of Erdos595.erdos_595.variants.folkman_finite.
+- title: Erdős Problem 595
+  id: https://www.erdosproblems.com/595
+  type: web discussion
+  location: erdosproblems.com/595
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos595.erdos_595.variants.folkman_finite. Poses the open problem of finding an infinite
+    K4-free graph that cannot be covered by countably many triangle-free graphs and discusses its finite
+    analogue.
+- title: A few remarks on Ramsey–Turán-type problems
+  authors:
+  - Benny Sudakov
+  type: paper
+  id: https://doi.org/10.1016/S0095-8956(02)00038-2
+  location: Theorem 3.1 and its K4 corollary, Journal of Combinatorial Theory, Series B 88 (2003), 99–106
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos615.erdos_615.variants.sudakov specializes Theorem 3.1 to K4 and expresses the subquadratic
+    edge bound as an eventual inequality for every positive epsilon.
+- title: Erdős Problem 615
+  id: https://www.erdosproblems.com/615
+  type: web discussion
+  location: erdosproblems.com/615
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos615.erdos_615.variants.sudakov. Records the original Ramsey–Turán question and
+    places Sudakov's upper bound in context.
+- title: How to decrease the diameter of triangle-free graphs
+  authors:
+  - Paul Erdős
+  - András Gyárfás
+  - Miklós Ruszinkó
+  id: https://doi.org/10.1007/s004930050035
+  type: paper
+  location: Combinatorica 18 (1998), Section 4, p. 499 (discussion following Theorem 4.2)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos619.erdos_619.variants.h_three_lower. The paper states the n − c lower bound
+    for paths. The Lean theorem independently proves the resulting existence bound for connected triangle-free
+    graphs of every positive order.
+- title: Decreasing the diameter of bounded degree graphs
+  authors:
+  - Noga Alon
+  - András Gyárfás
+  - Miklós Ruszinkó
+  id: https://doi.org/10.1002/1097-0118(200011)35:3<161::AID-JGT1>3.0.CO;2-Y
+  type: paper
+  location: Journal of Graph Theory 35 (2000), Theorem 2.3
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos619.erdos_619.variants.h_three_lower. The underlying diameter-three lower bound
+    applies to all extensions of bounded-degree graphs. Specializing to paths gives the bound for triangle-free
+    extensions.
+- title: Erdős Problem 619
+  id: https://www.erdosproblems.com/619
+  type: web discussion
+  location: erdosproblems.com/619
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos619.erdos_619.variants.h_three_lower. Records the original diameter-four question
+    and gives context for the diameter-three bound.
+- title: K₄-free graphs without large induced triangle-free subgraphs
+  authors:
+  - Guy Wolfovitz
+  id: https://doi.org/10.1007/s00493-013-2845-x
+  type: paper
+  location: Combinatorica 33 (2013), Theorem 1.1 and the ensuing asymptotic consequence
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos620.erdos_620.variants.exponent_half. Wolfovitz's upper bound and the known lower
+    bounds give the exponent 1/2 asymptotic that Lean independently proves.
+- title: Graphs without large triangle free subgraphs
+  authors:
+  - Béla Bollobás
+  - H. R. Hind
+  type: paper
+  location: Discrete Mathematics 87 (1991), Theorem 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos620.erdos_620.variants.exponent_half. Their square-root lower bound implies the
+    eventual n^(1/2 - ε) lower inequality in Lean.
+- title: On the independence number of sparse graphs
+  authors:
+  - James B. Shearer
+  id: https://doi.org/10.1002/rsa.3240070305
+  type: paper
+  location: Random Structures & Algorithms 7 (1995), Corollary 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos620.erdos_620.variants.exponent_half. Shearer's independence-number bound, combined
+    with triangle-free neighborhoods in K₄-free graphs, implies the Lean lower inequality.
+- title: On the order of the classical Erdős–Rogers functions
+  authors:
+  - Dhruv Mubayi
+  - Jacques Verstraete
+  id: https://doi.org/10.1112/blms.13214
+  type: paper
+  location: Bulletin of the London Mathematical Society 57 (2025), 582–598
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos620.erdos_620.variants.exponent_half. Their O(√n log n) bound for the K₄-free
+    case implies the eventual n^(1/2 + ε) upper inequality in Lean.
+- title: Erdős Problem 620
+  id: https://www.erdosproblems.com/620
+  type: web discussion
+  location: erdosproblems.com/620
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos620.erdos_620.variants.exponent_half. Poses the original question about the order
+    of growth of the Erdős–Rogers function for K₄-free graphs and summarizes the known bounds.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/18.lean
+  relationship: builds-on
+  note: Formalizes Erdos18.erdos_18_vose from FormalConjectures/ErdosProblems/18.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/318.lean
+  relationship: builds-on
+  note: Formalizes Erdos318.erdos_318.parts.ii from FormalConjectures/ErdosProblems/318.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/559.lean
+  relationship: builds-on
+  note: Formalizes Erdos559.erdos_559.variants.trees from FormalConjectures/ErdosProblems/559.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/445.lean
+  relationship: builds-on
+  note: Formalizes Erdos445.erdos_445.variants.heilbronn from FormalConjectures/ErdosProblems/445.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/579.lean
+  relationship: builds-on
+  note: Formalizes Erdos579.erdos_579.variants.ehss_large_delta from FormalConjectures/ErdosProblems/579.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/595.lean
+  relationship: builds-on
+  note: Formalizes Erdos595.erdos_595.variants.folkman_finite from FormalConjectures/ErdosProblems/595.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/615.lean
+  relationship: builds-on
+  note: Formalizes Erdos615.erdos_615.variants.sudakov from FormalConjectures/ErdosProblems/615.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/619.lean
+  relationship: builds-on
+  note: Formalizes Erdos619.erdos_619.variants.h_three_lower from FormalConjectures/ErdosProblems/619.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/620.lean
+  relationship: builds-on
+  note: Formalizes Erdos620.erdos_620.variants.exponent_half from FormalConjectures/ErdosProblems/620.lean.
+status:
+  scope: Proves all 9 compared theorems (Erdos18.erdos_18_vose, Erdos318.erdos_318.parts.ii, Erdos559.erdos_559.variants.trees,
+    Erdos445.erdos_445.variants.heilbronn, Erdos579.erdos_579.variants.ehss_large_delta, Erdos595.erdos_595.variants.folkman_finite,
+    Erdos615.erdos_615.variants.sudakov, Erdos619.erdos_619.variants.h_three_lower, Erdos620.erdos_620.variants.exponent_half)
+    in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    - gpt-6.3-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI to generate
+      and repair individual per-problem Solution modules against frozen FormalConjectures targets (FormalConjectures/ErdosProblems/18.lean,
+      FormalConjectures/ErdosProblems/318.lean, FormalConjectures/ErdosProblems/559.lean, FormalConjectures/ErdosProblems/445.lean,
+      FormalConjectures/ErdosProblems/579.lean, FormalConjectures/ErdosProblems/595.lean, FormalConjectures/ErdosProblems/615.lean,
+      FormalConjectures/ErdosProblems/619.lean, FormalConjectures/ErdosProblems/620.lean) over Mathlib,
+      followed by umbrella bundling and Palomar Lake Comparator verification (nanoda + con-ron) allowing
+      only standard axioms (propext, Classical.choice, Quot.sound). Per-problem intermediate attempt transcripts
+      and unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI to prove each frozen Challenge theorem without sorry, exact?,
+      native_decide, or nonstandard axioms, and to audit umbrella metadata fidelity; exact per-run prompts
+      are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI, with Lean build checks and Palomar
+    Lake Comparator verification (nanoda + con-ron). Completed human checks prior to submission were limited
+    to maintainer znhjsnb verifying statement alignment against upstream google-deepmind/formal-conjectures
+    files, checking that no proof uses sorry, exact?, native_decide, or custom axioms, and preparing bundle
+    metadata. No independent human mathematical peer review or human editorial review has been completed;
+    any upstream google-deepmind/formal-conjectures PR review is planned/optional and has not taken place.
+    Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Every theorem uses the exact signature from its corresponding upstream FormalConjectures
+    file.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with upstream FormalConjectures files,
+    checked all proof modules for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    umbrella metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  statements:
+  - source: FormalConjectures/ErdosProblems/18.lean::Erdos18.erdos_18_vose
+    lean: Erdos18.erdos_18_vose
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/18.lean.
+  - source: FormalConjectures/ErdosProblems/318.lean::Erdos318.erdos_318.parts.ii
+    lean: Erdos318.erdos_318.parts.ii
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/318.lean.
+  - source: FormalConjectures/ErdosProblems/559.lean::Erdos559.erdos_559.variants.trees
+    lean: Erdos559.erdos_559.variants.trees
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/559.lean.
+  - source: FormalConjectures/ErdosProblems/445.lean::Erdos445.erdos_445.variants.heilbronn
+    lean: Erdos445.erdos_445.variants.heilbronn
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/445.lean.
+  - source: FormalConjectures/ErdosProblems/579.lean::Erdos579.erdos_579.variants.ehss_large_delta
+    lean: Erdos579.erdos_579.variants.ehss_large_delta
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/579.lean.
+  - source: FormalConjectures/ErdosProblems/595.lean::Erdos595.erdos_595.variants.folkman_finite
+    lean: Erdos595.erdos_595.variants.folkman_finite
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/595.lean.
+  - source: FormalConjectures/ErdosProblems/615.lean::Erdos615.erdos_615.variants.sudakov
+    lean: Erdos615.erdos_615.variants.sudakov
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/615.lean.
+  - source: FormalConjectures/ErdosProblems/619.lean::Erdos619.erdos_619.variants.h_three_lower
+    lean: Erdos619.erdos_619.variants.h_three_lower
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/619.lean.
+  - source: FormalConjectures/ErdosProblems/620.lean::Erdos620.erdos_620.variants.exponent_half
+    lean: Erdos620.erdos_620.variants.exponent_half
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/620.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the Google DeepMind Formal
+  Conjectures repository.

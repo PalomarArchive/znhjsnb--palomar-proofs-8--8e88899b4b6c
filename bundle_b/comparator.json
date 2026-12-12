@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos18.erdos_18_vose",
+    "Erdos318.erdos_318.parts.ii",
+    "Erdos559.erdos_559.variants.trees",
+    "Erdos445.erdos_445.variants.heilbronn",
+    "Erdos579.erdos_579.variants.ehss_large_delta",
+    "Erdos595.erdos_595.variants.folkman_finite",
+    "Erdos615.erdos_615.variants.sudakov",
+    "Erdos619.erdos_619.variants.h_three_lower",
+    "Erdos620.erdos_620.variants.exponent_half"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

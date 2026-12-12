@@ -1,0 +1,453 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Solved Erdős Problems Bundle I: Combinatorial Number Theory, Ramsey Theory, and Graph Theory
+    (10 Theorems)'
+  description: 'Sorry-free Lean 4 (v4.35.0-rc2) / Mathlib formalization consolidating 10 solved Erdős
+    problem statements from google-deepmind/formal-conjectures in a single umbrella Challenge module (`Challenge.lean`)
+    with per-problem proof modules re-exported by `Solution.lean`. All 10 compared theorems are proved
+    unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`),
+    matching their upstream FormalConjectures statements verbatim. Per-theorem mathematical summaries:
+    [Erdos Problem 193: Collinear Points in Bounded-Step Walks in Z^2 (`Erdos193.erdos_193_z2`)] Lean
+    4 formalization of erdos_193_z2 proving that every bounded-step walk in Z^2 visiting infinitely many
+    distinct lattice points contains three distinct collinear points. [Erdos Problem 345: Completeness
+    of k-th Powers (`Erdos345.kthPowers_isAddComplete`)] Lean 4 formalization proving that the set of
+    k-th powers is additively complete (kthPowers_isAddComplete) for all positive integers k. [Erdos Problem
+    418: Browkin-Schinzel Non-Cototients (`Erdos418.erdos_418.variants.soln`)] Lean 4 formalization of
+    the Browkin-Schinzel theorem for Erdos Problem 418: every integer of the form 2^(k+1) * 509203 is
+    a non-cototient (not of the form n - phi(n)). [Erdos Problem 636: Best-Possible Exponent in Distinct
+    Induced Subgraph Parameters (`Erdos636.erdos_636.variants.best_possible`)] Lean 4 formalization of
+    erdos_636.variants.best_possible, establishing that for all sufficiently large n there are n-vertex
+    graphs with clique and independence numbers O(log n) that realize O(n^(5/2)) distinct induced-subgraph
+    (|V|, |E|) pairs. [Erdős Problem 121: Sets with No Perfect-Square Product of Three Distinct Elements
+    (`Erdos121.erdos_121.variants.three`)] Lean 4 formalization of F_3(N) ~ N as N tends to infinity,
+    where F_3(N) is the maximum size of a subset of {1, ..., N} in which no three distinct elements have
+    a perfect-square product. [Erdos Problem 305: Bleicher-Erdos Egyptian Fraction Denominator Bound (`Erdos305.erdos_305.variants.bleicher_erdos`)]
+    Lean 4 formalization of the Bleicher-Erdos theorem bounding D(a, b) for Egyptian fraction representations.
+    [Erdos Problem 61: Erdos-Hajnal Property for C5 (`Erdos61.erdos_61.variants.c5`)] Lean 4 formalization
+    proving the Erdos-Hajnal conjecture holds for the 5-cycle C5 (erdos_61.variants.c5). [Erdos Problem
+    43 (Part II): Disjoint Difference Sidon Sets (`Erdos43.erdos_43.parts.ii`)] Lean 4 formalization of
+    Erdos Problem 43 Part II disproving the equal-cardinality bound on pairs of Sidon sets with disjoint
+    difference sets. [Erdos Problem 88: Erdos-McKay Variant on Induced Subgraph Edge Counts (`Erdos88.erdos_88.variants.erdos_mckay`)]
+    Lean 4 formalization of erdos_88.variants.erdos_mckay. For every epsilon > 0, there is a delta > 0
+    such that each n-vertex graph with clique and independence numbers both less than epsilon * log n
+    has an induced subgraph with exactly m edges for each integer m from 0 through floor(delta * (log
+    n)^2). [Erdos Problem 294: Erdos-Graham Egyptian Fraction Upper Bound (`Erdos294.erdos_294.variants.erdos_graham_upper`)]
+    Lean 4 formalization of the Erdos-Graham upper bound for Erdos Problem 294 on least denominators missing
+    unit-fraction representations of 1.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - '05C35'
+  - '05D10'
+  - '11A25'
+  - '11B75'
+  - '11N99'
+sources:
+- title: On certain sequences of lattice points
+  authors:
+  - Joseph L. Gerver
+  - L. Thomas Ramsey
+  id: https://msp.org/pjm/1979/83-2/pjm-v83-n2-p08-p.pdf
+  type: paper
+  location: Theorem 1 (Pacific Journal of Mathematics 83(2), 1979)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos193.erdos_193_z2 is the three-point consequence of the planar bound for infinite walks that
+    visit infinitely many distinct lattice points.
+- title: 'Erdos Problem 193: Collinear Points in Bounded-Step Walks in Z^2'
+  id: https://www.erdosproblems.com/193
+  type: web discussion
+  location: erdosproblems.com/193
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos193.erdos_193_z2. The problem listing provides context for the collinearity question
+    for bounded-step lattice walks.
+- title: Über Zerlegungen in n-te Potenzen mit lauter verschiedenen Grundzahlen
+  authors:
+  - Roland Sprague
+  type: paper
+  id: https://geodesic.mathdoc.fr/item/MZ_1949__51_169088/
+  location: Mathematische Zeitschrift 51, pp. 466–468
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos345.kthPowers_isAddComplete reproves Sprague's theorem that for each positive exponent k,
+    every sufficiently large integer is a sum of distinct positive k-th powers.
+- title: On the Largest Integer that is not a Sum of Distinct Positive nth Powers
+  authors:
+  - Doyon Kim
+  type: paper
+  id: https://arxiv.org/abs/1610.02439
+  location: Journal of Integer Sequences 20 (2017), Article 17.7.5, introduction and Theorem 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos345.kthPowers_isAddComplete. The Lean statement is the qualitative consequence
+    of Kim's explicit upper bound on the completeness threshold for k greater than 1, together with the
+    elementary case k = 1.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald Graham
+  type: book
+  location: Monographies de L'Enseignement Mathématique (1980), Section 6
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos345.kthPowers_isAddComplete. Discusses completeness thresholds and poses the
+    question about decreases between successive exponents.
+- title: Erdős Problem 345
+  id: https://www.erdosproblems.com/345
+  type: web discussion
+  location: erdosproblems.com/345
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos345.kthPowers_isAddComplete. Records the question of whether the completeness
+    threshold decreases from k to k + 1 for infinitely many exponents k.
+- title: On integers not of the form n - φ(n)
+  authors:
+  - Jerzy Browkin
+  - Andrzej Schinzel
+  type: paper
+  id: https://doi.org/10.4064/cm-68-1-55-58
+  location: Main theorem, Colloquium Mathematicum 68(1) (1995), pp. 55–58
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos418.erdos_418.variants.soln proves the main theorem, writing the positive exponent as k +
+    1 for k in ℕ.
+- title: 'Erdős Problem #418'
+  id: https://www.erdosproblems.com/418
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos418.erdos_418.variants.soln. Records the original question of whether infinitely
+    many positive integers are non-cototients.
+- title: Proof of a conjecture on induced subgraphs of Ramsey graphs
+  authors:
+  - Matthew Kwan
+  - Benny Sudakov
+  id: https://arxiv.org/abs/1712.05656
+  type: paper
+  location: Remark following Theorem 1.1, Transactions of the American Mathematical Society 372 (2019)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos636.erdos_636.variants.best_possible. The Lean theorem proves the existence conclusion
+    of the sharpness remark. For every sufficiently large n, some n-vertex graph has clique and independence
+    numbers O(log n) and realizes O(n^(5/2)) induced-subgraph (vertex count, edge count) pairs.
+- title: Induced subgraphs with distinct sizes
+  authors:
+  - Noga Alon
+  - A. V. Kostochka
+  id: https://doi.org/10.1002/rsa.20250
+  type: paper
+  location: Section 4 and Section 5, Remark 1, Random Structures & Algorithms 34 (2009)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos636.erdos_636.variants.best_possible. Summing the O(n^(3/2)) bound on distinct
+    induced edge counts at each vertex count in G(n, 1/2) over all vertex counts gives the O(n^(5/2))
+    pair bound used in the Lean statement.
+- title: Erdős Problem 636
+  id: https://www.erdosproblems.com/636
+  type: web discussion
+  location: erdosproblems.com/636
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos636.erdos_636.variants.best_possible. Records the original lower-bound conjecture
+    and places the sharpness result in context.
+- title: On Product Representations of Powers, I
+  authors:
+  - Paul Erdős
+  - András Sárközy
+  - Vera T. Sós
+  type: paper
+  id: https://doi.org/10.1016/0195-6698(95)90039-X
+  location: European Journal of Combinatorics 16 (1995), 567–588, Theorem 2
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos121.erdos_121.variants.three. The Lean theorem independently proves F_3(N) ~
+    N, the asymptotic consequence of the bounds in Theorem 2 for sets with no square product of three
+    distinct elements.
+- title: Erdős Problem 121
+  id: https://www.erdosproblems.com/121
+  type: web discussion
+  location: erdosproblems.com/121
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos121.erdos_121.variants.three. The problem page provides context for the broader
+    question about F_k(N) for odd k and records the known k = 3 result.
+- title: Denominators of Egyptian Fractions II
+  authors:
+  - Michael N. Bleicher
+  - Paul Erdős
+  type: paper
+  id: https://combinatorica.hu/~p_erdos/1976-10.pdf
+  location: Theorem 1, Illinois Journal of Mathematics 20 (1976), 598-613
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos305.erdos_305.variants.bleicher_erdos. The Lean theorem gives the eventual bound
+    Dmax(b) <= C * b * (log b)^2, which follows from Theorem 1 by bounding its multiplier by an absolute
+    constant.
+- title: Erdős Problem 305
+  id: https://www.erdosproblems.com/305
+  type: web discussion
+  location: erdosproblems.com/305
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos305.erdos_305.variants.bleicher_erdos. Provides the original problem statement
+    and context for bounds on Egyptian fraction denominators.
+- title: Erdős–Hajnal for graphs with no 5-hole
+  authors:
+  - Maria Chudnovsky
+  - Alex Scott
+  - Paul Seymour
+  - Sophie Spirkl
+  type: paper
+  id: https://doi.org/10.1112/plms.12504
+  location: Theorem 1.4, Proceedings of the London Mathematical Society 126(3) (2023), 997–1014
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos61.erdos_61.variants.c5 proves the polynomial clique-or-independent-set bound for graphs
+    with no induced 5-cycle, with the bound stated for all sufficiently large graph orders.
+- title: 'Erdos Problem 61: Erdos-Hajnal Property for C5'
+  id: https://www.erdosproblems.com/61
+  type: web discussion
+  location: erdosproblems.com/61
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos61.erdos_61.variants.c5. Provides the general Erdos-Hajnal conjecture and context
+    for the C5 case.
+- title: Negative answer to Erdős Problem 43, Part II
+  authors:
+  - Kevin Barreto
+  id: https://www.erdosproblems.com/forum/thread/43
+  type: web discussion
+  location: Barreto's solution post in the Erdős Problem 43 discussion
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos43.erdos_43.parts.ii proves Barreto's negative answer that no fixed proportional improvement
+    holds for equal-sized Sidon sets with disjoint nonzero differences.
+- title: Solving a linear equation in a set of integers I
+  authors:
+  - Imre Z. Ruzsa
+  id: https://doi.org/10.4064/aa-65-3-259-282
+  type: paper
+  location: Acta Arithmetica 65 (1993), Theorem 4.4
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos43.erdos_43.parts.ii. The Lean proof splits Ruzsa's modular Sidon set by parity
+    and rescales each half to obtain equal-sized Sidon sets with disjoint nonzero differences.
+- title: 'Erdős Problem #43'
+  id: https://www.erdosproblems.com/43
+  type: web discussion
+  location: erdosproblems.com/43
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos43.erdos_43.parts.ii. Records the original question and gives context for the
+    equal-size variant.
+- title: Some of my favourite problems in various branches of combinatorics
+  authors:
+  - Paul Erdős
+  id: https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/587
+  type: paper
+  location: Le Matematiche 47(2), item 12, p. 234
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos88.erdos_88.variants.erdos_mckay. Erdős reports the joint result with Brendan
+    McKay for graphs with a quadratic edge-density lower bound. The Lean theorem independently proves
+    the same logarithmic-squared edge-count range from the clique and independence bounds alone.
+- title: Anticoncentration in Ramsey graphs and a proof of the Erdős-McKay conjecture
+  authors:
+  - Matthew Kwan
+  - Ashwin Sah
+  - Lisa Sauermann
+  - Mehtaab Sawhney
+  id: https://arxiv.org/abs/2208.02874
+  type: paper
+  location: Forum of Mathematics, Pi 11 (2023), e21, Theorem 1.1 and footnote 2
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos88.erdos_88.variants.erdos_mckay. The Lean statement follows by restricting the
+    quadratic edge-count range deduced in footnote 2 from Theorem 1.1 to a logarithmic-squared range.
+- title: Erdős Problems, Problem 88
+  id: https://www.erdosproblems.com/88
+  type: web discussion
+  location: erdosproblems.com/88
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos88.erdos_88.variants.erdos_mckay. Provides the original conjecture and its context,
+    including the earlier logarithmic-squared bound.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+  location: Monographies de L'Enseignement Mathématique, no. 28 (1980), p. 35
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Pertains to Erdos294.erdos_294.variants.erdos_graham_upper. The monograph states the upper bound
+    t(N) = O(N / log N) without proof. The Lean theorem proves this bound.
+- title: On Further Questions Regarding Unit Fractions
+  authors:
+  - Yang P. Liu
+  - Mehtaab Sawhney
+  type: paper
+  id: https://doi.org/10.1093/imrn/rnaf382
+  location: International Mathematics Research Notices (2026), no. 2, rnaf382
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Pertains to Erdos294.erdos_294.variants.erdos_graham_upper. The Lean theorem proves the upper-bound
+    part of Theorem 1.6, proved in Section 4 of arXiv:2404.07113.
+- title: 'Erdős Problem #294'
+  authors:
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/294
+  type: web discussion
+  location: erdosproblems.com/294
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pertains to Erdos294.erdos_294.variants.erdos_graham_upper. Records the original problem of estimating
+    t(N) and summarizes the known bounds.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/193.lean
+  relationship: builds-on
+  note: Formalizes Erdos193.erdos_193_z2 from FormalConjectures/ErdosProblems/193.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/345.lean
+  relationship: builds-on
+  note: Formalizes Erdos345.kthPowers_isAddComplete from FormalConjectures/ErdosProblems/345.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/418.lean
+  relationship: builds-on
+  note: Formalizes Erdos418.erdos_418.variants.soln from FormalConjectures/ErdosProblems/418.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/636.lean
+  relationship: builds-on
+  note: Formalizes Erdos636.erdos_636.variants.best_possible from FormalConjectures/ErdosProblems/636.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/121.lean
+  relationship: builds-on
+  note: Formalizes Erdos121.erdos_121.variants.three from FormalConjectures/ErdosProblems/121.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/305.lean
+  relationship: builds-on
+  note: Formalizes Erdos305.erdos_305.variants.bleicher_erdos from FormalConjectures/ErdosProblems/305.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/61.lean
+  relationship: builds-on
+  note: Formalizes Erdos61.erdos_61.variants.c5 from FormalConjectures/ErdosProblems/61.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/43.lean
+  relationship: builds-on
+  note: Formalizes Erdos43.erdos_43.parts.ii from FormalConjectures/ErdosProblems/43.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/88.lean
+  relationship: builds-on
+  note: Formalizes Erdos88.erdos_88.variants.erdos_mckay from FormalConjectures/ErdosProblems/88.lean.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/294.lean
+  relationship: builds-on
+  note: Formalizes Erdos294.erdos_294.variants.erdos_graham_upper from FormalConjectures/ErdosProblems/294.lean.
+status:
+  scope: Proves all 10 compared theorems (Erdos193.erdos_193_z2, Erdos345.kthPowers_isAddComplete, Erdos418.erdos_418.variants.soln,
+    Erdos636.erdos_636.variants.best_possible, Erdos121.erdos_121.variants.three, Erdos305.erdos_305.variants.bleicher_erdos,
+    Erdos61.erdos_61.variants.c5, Erdos43.erdos_43.parts.ii, Erdos88.erdos_88.variants.erdos_mckay, Erdos294.erdos_294.variants.erdos_graham_upper)
+    in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    - gpt-6.3-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI to generate
+      and repair individual per-problem Solution modules against frozen FormalConjectures targets (FormalConjectures/ErdosProblems/193.lean,
+      FormalConjectures/ErdosProblems/345.lean, FormalConjectures/ErdosProblems/418.lean, FormalConjectures/ErdosProblems/636.lean,
+      FormalConjectures/ErdosProblems/121.lean, FormalConjectures/ErdosProblems/305.lean, FormalConjectures/ErdosProblems/61.lean,
+      FormalConjectures/ErdosProblems/43.lean, FormalConjectures/ErdosProblems/88.lean, FormalConjectures/ErdosProblems/294.lean)
+      over Mathlib, followed by umbrella bundling and Palomar Lake Comparator verification (nanoda + con-ron)
+      allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem intermediate
+      attempt transcripts and unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI to prove each frozen Challenge theorem without sorry, exact?,
+      native_decide, or nonstandard axioms, and to audit umbrella metadata fidelity; exact per-run prompts
+      are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI, with Lean build checks and Palomar
+    Lake Comparator verification (nanoda + con-ron). Completed human checks prior to submission were limited
+    to maintainer znhjsnb verifying statement alignment against upstream google-deepmind/formal-conjectures
+    files, checking that no proof uses sorry, exact?, native_decide, or custom axioms, and preparing bundle
+    metadata. No independent human mathematical peer review or human editorial review has been completed;
+    any upstream google-deepmind/formal-conjectures PR review is planned/optional and has not taken place.
+    Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Every theorem uses the exact signature from its corresponding upstream FormalConjectures
+    file.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with upstream FormalConjectures files,
+    checked all proof modules for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    umbrella metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  statements:
+  - source: FormalConjectures/ErdosProblems/193.lean::Erdos193.erdos_193_z2
+    lean: Erdos193.erdos_193_z2
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/193.lean.
+  - source: FormalConjectures/ErdosProblems/345.lean::Erdos345.kthPowers_isAddComplete
+    lean: Erdos345.kthPowers_isAddComplete
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/345.lean.
+  - source: FormalConjectures/ErdosProblems/418.lean::Erdos418.erdos_418.variants.soln
+    lean: Erdos418.erdos_418.variants.soln
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/418.lean.
+  - source: FormalConjectures/ErdosProblems/636.lean::Erdos636.erdos_636.variants.best_possible
+    lean: Erdos636.erdos_636.variants.best_possible
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/636.lean.
+  - source: FormalConjectures/ErdosProblems/121.lean::Erdos121.erdos_121.variants.three
+    lean: Erdos121.erdos_121.variants.three
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/121.lean.
+  - source: FormalConjectures/ErdosProblems/305.lean::Erdos305.erdos_305.variants.bleicher_erdos
+    lean: Erdos305.erdos_305.variants.bleicher_erdos
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/305.lean.
+  - source: FormalConjectures/ErdosProblems/61.lean::Erdos61.erdos_61.variants.c5
+    lean: Erdos61.erdos_61.variants.c5
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/61.lean.
+  - source: FormalConjectures/ErdosProblems/43.lean::Erdos43.erdos_43.parts.ii
+    lean: Erdos43.erdos_43.parts.ii
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/43.lean.
+  - source: FormalConjectures/ErdosProblems/88.lean::Erdos88.erdos_88.variants.erdos_mckay
+    lean: Erdos88.erdos_88.variants.erdos_mckay
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/88.lean.
+  - source: FormalConjectures/ErdosProblems/294.lean::Erdos294.erdos_294.variants.erdos_graham_upper
+    lean: Erdos294.erdos_294.variants.erdos_graham_upper
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/294.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the Google DeepMind Formal
+  Conjectures repository.

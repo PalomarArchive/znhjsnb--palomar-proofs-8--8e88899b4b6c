@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos193.erdos_193_z2",
+    "Erdos345.kthPowers_isAddComplete",
+    "Erdos418.erdos_418.variants.soln",
+    "Erdos636.erdos_636.variants.best_possible",
+    "Erdos121.erdos_121.variants.three",
+    "Erdos305.erdos_305.variants.bleicher_erdos",
+    "Erdos61.erdos_61.variants.c5",
+    "Erdos43.erdos_43.parts.ii",
+    "Erdos88.erdos_88.variants.erdos_mckay",
+    "Erdos294.erdos_294.variants.erdos_graham_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
