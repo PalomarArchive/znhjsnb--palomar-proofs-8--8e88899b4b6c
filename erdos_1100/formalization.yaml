@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 1100: Consecutive Coprime Divisor Counts (Erdos-Hall & Erdos-Tenenbaum Bounds)'
+  description: 'Lean 4 formalization of three bounds for Erdos Problem 1100 on consecutive coprime divisors
+    tau_perp(n) and g(k): erdos_tenenbaum_g, erdos_hall, and erdos_tenenbaum_max.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B75
+  - 11N99
+sources:
+- title: On some unconventional problems on the divisors of integers
+  authors:
+  - Pál Erdős
+  - R. R. Hall
+  id: https://www.renyi.hu/~p_erdos/1978-26.pdf
+  type: paper
+  location: Theorem 1, p. 480, J. Austral. Math. Soc. Ser. A 25 (1978)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem `erdos_hall` proves the maximum-order lower bound by expressing it as the
+    existence of an integer n < x with sufficiently many consecutive coprime divisor pairs.
+- title: Sur les fonctions arithmétiques liées aux diviseurs consécutifs
+  authors:
+  - Pál Erdős
+  - Gérald Tenenbaum
+  id: https://www.renyi.hu/~p_erdos/1989-37.pdf
+  type: paper
+  location: Theorem 1, eq. (1.3), p. 287, and Theorem 4, eq. (1.13), p. 289, J. Number Theory 31 (1989)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem `erdos_tenenbaum_g` specializes Theorem 1 to squarefree integers with k
+    prime factors and takes the maximum over them. The Lean theorem `erdos_tenenbaum_max` gives
+    Theorem 4's lower bound as an eventual existence statement with an explicit positive error tolerance.
+- title: Erdős Problem 1100
+  id: https://www.erdosproblems.com/1100
+  type: web discussion
+  location: erdosproblems.com/1100
+  relationship: background
+  author_endorsement: not-contacted
+  note: Provides the open-problem context for the squarefree and maximum-order bounds on consecutive
+    coprime divisor pairs.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos1100.erdos_1100.variants.erdos_tenenbaum_g, Erdos1100.erdos_1100.variants.erdos_hall,
+    Erdos1100.erdos_1100.variants.erdos_tenenbaum_max from FormalConjectures/ErdosProblems/1100.lean.
+status:
+  scope: Proves Erdos1100.erdos_1100.variants.erdos_tenenbaum_g, Erdos1100.erdos_1100.variants.erdos_hall,
+    Erdos1100.erdos_1100.variants.erdos_tenenbaum_max in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/1100.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/1100.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/1100.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/1100.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos1100
+  statements:
+  - source: FormalConjectures/ErdosProblems/1100.lean::Erdos1100.erdos_1100.variants.erdos_tenenbaum_g
+    lean: Erdos1100.erdos_1100.variants.erdos_tenenbaum_g
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1100.lean.
+  - source: FormalConjectures/ErdosProblems/1100.lean::Erdos1100.erdos_1100.variants.erdos_hall
+    lean: Erdos1100.erdos_1100.variants.erdos_hall
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1100.lean.
+  - source: FormalConjectures/ErdosProblems/1100.lean::Erdos1100.erdos_1100.variants.erdos_tenenbaum_max
+    lean: Erdos1100.erdos_1100.variants.erdos_tenenbaum_max
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1100.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

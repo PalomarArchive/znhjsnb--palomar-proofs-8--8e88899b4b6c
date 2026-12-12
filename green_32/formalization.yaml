@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Ben Green Problem 32: Shakan Cyclic Gap-Dilate Bound (sh20_general)'
+  description: 'Lean 4 formalization of George Shakan''s cyclic gap-dilate bound (Theorem 1 of Sh20,
+    green_32.variants.sh20_general) associated with Ben Green''s Open Problem 32: for any prime p and
+    subset A of Z/pZ with |A| > 1, there exists a nonzero dilate c * A with a gap of length at least
+    floor(2p / |A| - 2).'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05C35
+  - 05D10
+  - 11B75
+  - 11N99
+sources:
+- title: A Large Gap in a Dilate of a Set
+  authors:
+  - George Shakan
+  id: https://doi.org/10.1137/20M1335030
+  type: paper
+  location: Theorem 1, SIAM Journal on Discrete Mathematics 34(4) (2020)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    Theorem 1 gives a nonzero dilate of A in Z/pZ with a cyclic gap of length at least
+    2p / |A| - 2. Taking the first floor(2p / |A| - 2) residues of that gap gives the
+    HasGap witness for Green32.green_32.variants.sh20_general.
+- title: 100 Open Problems
+  authors:
+  - Ben Green
+  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+  type: problem-list
+  location: Problem 32
+  relationship: background
+  author_endorsement: not-contacted
+  note: Problem 32 poses the open question about large gaps in dilates of sets of size about
+    sqrt(p) in Z/pZ and provides the context for Shakan's bound.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Green32.green_32.variants.sh20_general from
+    FormalConjectures/GreensOpenProblems/32.lean.
+status:
+  scope: Proves Green32.green_32.variants.sh20_general in full
+    without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/GreensOpenProblems/32.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/GreensOpenProblems/32.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/GreensOpenProblems/32.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/GreensOpenProblems/32.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Green32
+  statements:
+  - source: FormalConjectures/GreensOpenProblems/32.lean::Green32.green_32.variants.sh20_general
+    lean: Green32.green_32.variants.sh20_general
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/GreensOpenProblems/32.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

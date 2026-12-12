@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 862: Exponential Lower Bound for Maximal Sidon Sets'
+  description: 'Lean 4 formalization of the exponential lower bound for the number A_1(N) of maximal Sidon
+    subsets of {1, ..., N}: for every epsilon > 0 and sufficiently large N, A_1(N) >= 2^((0.16 - epsilon)
+    * N^(1/2)). The proof builds a family of Sidon seeds in {1, ..., N} extending to distinct maximal
+    Sidon sets.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05D05
+  - 11B75
+sources:
+- title: Hypergraph containers
+  authors:
+  - David Saxton
+  - Andrew Thomason
+  type: paper
+  id: https://doi.org/10.1007/s00222-014-0562-8
+  location: Inventiones Mathematicae (2015), Theorem 2.11
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Reports the lower bound of 2^((1.16 + o(1)) * sqrt(N)) for all Sidon subsets of {1, ..., N}.
+    The formalized bound for maximal Sidon sets is a consequence of this count and the asymptotic size bound for Sidon sets.
+- title: Online containers for hypergraphs, with applications to linear equations
+  authors:
+  - David Saxton
+  - Andrew Thomason
+  type: paper
+  id: https://doi.org/10.1016/j.jctb.2016.05.011
+  location: Journal of Combinatorial Theory, Series B (2016), Theorem 1.10 and Section 5
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Proves the lower bound for all Sidon sets. Each Sidon set extends to a maximal one, and each maximal
+    set has at most 2^((1 + o(1)) * sqrt(N)) subsets, yielding the exponent 0.16 in Erdos862.erdos_862.variants.lower_bound.
+- title: 'Erdős Problem #862 (Maximal Sidon sets lower bound)'
+  id: https://www.erdosproblems.com/862
+  type: web discussion
+  location: Problem 862
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the original Cameron–Erdős question on the number of maximal Sidon sets and explains how the known lower bound follows.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos862.erdos_862.variants.lower_bound from FormalConjectures/ErdosProblems/862.lean.
+status:
+  scope: Proves Erdos862.erdos_862.variants.lower_bound in full without sorry or nonstandard axioms. Other
+    parts of Erdős Problem 862 remain outside this package's scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/862.lean)
+      over Mathlib, followed by remote Lean v4.33.1 compilation verification and Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean v4.33.1 verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean v4.33.1
+    build checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior
+    to submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/862.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/862.lean,
+    with IsSidon and Set.IsMaximalSidonSetIn copied verbatim from FormalConjecturesForMathlib/Combinatorics/Basic.lean
+    for standalone compilation.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/862.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos862
+  statements:
+  - source: FormalConjectures/ErdosProblems/862.lean::Erdos862.erdos_862.variants.lower_bound
+    lean: Erdos862.erdos_862.variants.lower_bound
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/862.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal
+  Conjectures repository.

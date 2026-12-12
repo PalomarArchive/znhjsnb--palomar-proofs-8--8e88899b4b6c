@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 1195: Infinite-Measure Integer-Ratio-Free Set'
+  description: 'Lean 4 formalization of the Haight-Szemeredi theorem for Erdos Problem 1195: there exists
+    a measurable subset S of (0, infinity) of infinite Lebesgue measure containing no distinct x, y with
+    integer ratio x/y.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  - math.CA
+  msc2020:
+  - 11K55
+  - 28A75
+sources:
+- title: A linear set of infinite measure with no two points having integral ratio
+  authors:
+  - J. A. Haight
+  type: paper
+  id: https://doi.org/10.1112/S0025579300002801
+  location: Mathematika 17(1) (1970), pp. 133–138
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: >-
+    The Lean theorem independently proves Haight's existence result for a measurable set of
+    positive reals of infinite Lebesgue measure with no integer ratio between distinct elements.
+- title: On a problem of W. Schmidt
+  authors:
+  - Endre Szemerédi
+  type: paper
+  location: Studia Scientiarum Mathematicarum Hungarica 6 (1971), pp. 287–288
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: >-
+    The Lean theorem independently proves the same existence result established by Szemerédi
+    in his solution to Schmidt's question.
+- title: 'Erdős Problem #1195'
+  id: https://www.erdosproblems.com/1195
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: >-
+    The problem page records the historical existence question and asks how fast the measure
+    of such a set below a given bound can grow.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos1195.erdos_1195.variants.exists_set from FormalConjectures/ErdosProblems/1195.lean.
+status:
+  scope: Proves Erdos1195.erdos_1195.variants.exists_set in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/1195.lean)
+      over Mathlib, followed by remote Lean v4.33.1 compilation verification and Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean v4.33.1 verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean v4.33.1
+    build checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior
+    to submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/1195.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/1195.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/1195.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos1195
+  statements:
+  - source: FormalConjectures/ErdosProblems/1195.lean::Erdos1195.erdos_1195.variants.exists_set
+    lean: Erdos1195.erdos_1195.variants.exists_set
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1195.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the Google DeepMind Formal
+  Conjectures repository.
