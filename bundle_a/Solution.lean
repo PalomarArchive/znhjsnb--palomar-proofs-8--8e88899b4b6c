@@ -28,7 +28,7 @@ public import BundleA.Erdos88
 public import BundleA.Erdos294
 
 /-!
-# Solution: Solved Erdős Problems Bundle I: Combinatorial Number Theory, Ramsey Theory, and Graph Theory (10 Theorems)
+# Solution: Ten Theorems Related to Erdős Problems (Bundle I): Combinatorial Number Theory, Ramsey Theory, and Graph Theory
 
 Consolidated proof umbrella module re-exporting sorry-free Lean 4 / Mathlib proofs
 for all 10 theorems in `Challenge.lean`.

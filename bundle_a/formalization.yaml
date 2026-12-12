@@ -1,13 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Solved Erdős Problems Bundle I: Combinatorial Number Theory, Ramsey Theory, and Graph Theory
-    (10 Theorems)'
-  description: 'Sorry-free Lean 4 (v4.35.0-rc2) / Mathlib formalization consolidating 10 solved Erdős
-    problem statements from google-deepmind/formal-conjectures in a single umbrella Challenge module (`Challenge.lean`)
-    with per-problem proof modules re-exported by `Solution.lean`. All 10 compared theorems are proved
-    unconditionally using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`),
-    matching their upstream FormalConjectures statements verbatim. Per-theorem mathematical summaries:
+  name: 'Ten Theorems Related to Erdős Problems (Bundle I): Combinatorial Number Theory, Ramsey Theory,
+    and Graph Theory'
+  description: 'This bundle formalizes ten theorems related to Erdős problems, including variants and
+    partial results, in Lean 4 (v4.35.0-rc2) with Mathlib. `Challenge.lean` collects the statements from
+    google-deepmind/formal-conjectures, and `Solution.lean` re-exports the per-problem proof modules.
+    All 10 compared theorems match their upstream FormalConjectures statements verbatim. Their proofs
+    contain no `sorry` and use only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+    Per-theorem mathematical summaries:
     [Erdos Problem 193: Collinear Points in Bounded-Step Walks in Z^2 (`Erdos193.erdos_193_z2`)] Lean
     4 formalization of erdos_193_z2 proving that every bounded-step walk in Z^2 visiting infinitely many
     distinct lattice points contains three distinct collinear points. [Erdos Problem 345: Completeness

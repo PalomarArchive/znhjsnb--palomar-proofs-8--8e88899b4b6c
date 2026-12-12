@@ -19,10 +19,10 @@ module
 public import Mathlib
 
 /-!
-# Challenge: Solved Erdős Problems Bundle I: Combinatorial Number Theory, Ramsey Theory, and Graph Theory (10 Theorems)
+# Ten Theorems Related to Erdős Problems (Bundle I): Combinatorial Number Theory, Ramsey Theory, and Graph Theory
 
-Consolidated statement-only umbrella module containing 10 solved
-theorem statements from `google-deepmind/formal-conjectures`:
+This module collects 10 theorem statements from `google-deepmind/formal-conjectures`,
+including variants and partial results.
 - `Erdos193.erdos_193_z2`
 - `Erdos345.kthPowers_isAddComplete`
 - `Erdos418.erdos_418.variants.soln`
@@ -307,9 +307,16 @@ open Filter
 namespace Erdos88
 
 /--
-Erdős and McKay proved the statement of `erdos_88` with $\delta n^2$ replaced by
-$\delta (\log n)^2$. Since $(\log n)^2 \leq n^2$, this weaker bound also follows from
-`erdos_88`.
+As Erdős reports, the historical Erdős–McKay result assumed a quadratic edge-density
+lower bound (at least $c n^2$ edges for some fixed $c > 0$). It established the
+induced edge-count range up to $\delta (\log n)^2$ in place of the $\delta n^2$
+range in the Erdős–McKay conjecture.
+
+The Lean theorem `erdos_88.variants.erdos_mckay` assumes only the logarithmic bounds
+`G.cliqueNum < ε * log n` and `G.indepNum < ε * log n`, with no explicit edge-density
+hypothesis. For every $\varepsilon > 0$, there is a $\delta > 0$ such that every
+graph satisfying these bounds has an induced subgraph with exactly $m$ edges for
+each natural number $m \leq \delta (\log n)^2$.
 -/
 theorem erdos_88.variants.erdos_mckay :
     ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
